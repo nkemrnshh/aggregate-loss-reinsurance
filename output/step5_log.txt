@@ -1,0 +1,54 @@
+== 1. Designs evaluated: 42 ==
+Quota shares from 5 % to 60 %; excess-of-loss retentions from 50k to 5m ; combinations; and three limited layers.
+Pricing: expected recoveries x (1 + 0.05 ) + 0.25 x standard deviation of recoveries.
+Risk target: net 99.5% cost at most 100 % of premium ( 23,387,204 ).
+
+== 2. Uncertainty from simulating only 100,000 years (bootstrap over years) ==
+Typical width of the 90% interval for the net 99.5% cost, as % of premium: 0.5 points (smaller for designs that remove the large claims, larger for gross)
+No reinsurance: 111.6 % (90% interval 111 to 112.2 )
+
+== 3. Efficient designs (no cheaper design has a lower net 99.5% cost) ==
+ design              expected_cost cost_pct_of_premium var_pct_of_premium net_sd 
+ No reinsurance           0        0.00                111.6              2389787
+ Quota share 5%       70798        0.30                109.8              2270297
+ Excess of loss 5m   113687        0.49                104.2              2194246
+ Excess of loss 4m   159447        0.68                101.8              2092036
+ Excess of loss 3m   216590        0.93                 98.7              1956721
+ Excess of loss 2m   290799        1.24                 95.1              1770471
+ Excess of loss 1.5m 338467        1.45                 92.7              1646055
+ Excess of loss 1m   398898        1.71                 90.2              1483774
+ Excess of loss 750k 437451        1.87                 88.7              1379028
+ Excess of loss 600k 465229        1.99                 87.7              1303643
+ Excess of loss 500k 486665        2.08                 87.0              1245562
+ Excess of loss 400k 511615        2.19                 86.1              1178811
+ Excess of loss 300k 542040        2.32                 85.2              1099616
+ Excess of loss 250k 560530        2.40                 84.7              1053281
+ Excess of loss 200k 582440        2.49                 84.2              1000187
+ Excess of loss 150k 609671        2.61                 83.5               937321
+ Excess of loss 100k 646640        2.76                 82.6               858475
+ Excess of loss 75k  672009        2.87                 82.1               809085
+ Excess of loss 50k  706478        3.02                 81.6               748219
+
+== 4. Cheapest design that meets the target ==
+Meets the target on the point estimate: Excess of loss 3m | expected cost 216,590 (0.93% of premium) | net 99.5% cost 98.7% of premium (90% interval 98.3 to 99) | net SD 1,956,721
+Meets the target even at the upper end of the interval: Excess of loss 3m | expected cost 216,590 (0.93% of premium) | net 99.5% cost 98.7% of premium (90% interval 98.3 to 99) | net SD 1,956,721
+Designs meeting the target on the point estimate: 31 of 42 
+
+== 5. Cheapest design for each target ==
+ target_pct design              expected_cost cost_pct_of_premium var_pct_of_premium
+ 105        Excess of loss 5m   113687        0.49                104.2             
+ 100        Excess of loss 3m   216590        0.93                 98.7             
+  95        Excess of loss 1.5m 338467        1.45                 92.7             
+  90        Excess of loss 750k 437451        1.87                 88.7             
+  85        Excess of loss 250k 560530        2.40                 84.7             
+  80        none in the grid        NA          NA                   NA             
+Each tighter target needs more reinsurance, so the cost rises as the target falls.
+
+== 6. Checks ==
+Designs shared with step 4: 8 - net 99.5% costs agree: TRUE 
+Interval contains the point estimate for every design: TRUE 
+Cost never falls as the target tightens: TRUE 
+Efficient designs have lower net 99.5% cost as cost rises: TRUE 
+The chosen design in the two halves of the simulation: 99 % and 98.3 % of premium
+
+Done. Please send output/step5_log.txt and the two PNG files in output/.

@@ -1,0 +1,40 @@
+== 1. Frequency and exceedances ==
+Claims: 26,444  policy-years: 358,360  claims per policy-year: 0.0738 
+Threshold: 50,000  claims above it: 88  share of claims: 0.00333 
+Expected claims above the threshold per year in the simulated portfolio: 24.6 
+
+== 2. Generalised Pareto fit to the excesses over 50,000 ==
+Shape (xi): 0.717  scale (sigma): 48,913  log-likelihood: -1101.34 
+The motor pricing project found a shape of about 0.72 on the same claims.
+Bootstrap (1000 refits): shape 5th / 50th / 95th percentile: 0.34 / 0.686 / 1.033
+                          scale 5th / 50th / 95th percentile: 35,163 / 49,638 / 68,181
+Refits with a shape of 1 or more (infinite mean): 72 of 1000 
+
+== 3. Does the shape depend on the threshold? ==
+ threshold exceedances shape scale shape_5th shape_95th mean_excess
+     20000         215 0.769 23266     0.540      0.979       81647
+     30000         150 0.765 30631     0.500      1.034      105238
+     40000         110 0.729 41000     0.447      0.983      131744
+     50000          88 0.717 48913     0.360      0.986      153606
+     60000          75 0.773 50321     0.348      1.075      169592
+     75000          50 0.552 97511     0.198      0.922      235138
+    100000          41 0.622 95517     0.140      0.984      258708
+Estimates that stay in a similar range across thresholds support the choice. Wide intervals at high thresholds
+show how little data the tail rests on.
+
+== 4. Spliced severity model ==
+Body: the 26,356 claims at or below the threshold, resampled.
+Tail: GPD above the threshold, truncated at 10,000,000 (share of the GPD below the cap: 0.99905 )
+Mean claim from the model: 2,219  observed mean claim: 2,266  ratio: 0.979 
+Claim cost per policy-year from the model: 163.7  observed: 167.2 
+The model can differ from the observed mean because the tail fit rests on 88 claims.
+
+== 5. Checks ==
+Simulated mean claim: 2,212  exact mean of the model: 2,219  within 5%: TRUE 
+Share of draws above the threshold: 0.0033  model: 0.00333  close: TRUE 
+Median of the draws: 1,172  observed median: 1,172 
+99th percentile of the draws: 16,373  observed: 16,451 
+Largest draw is within the cap: TRUE 
+Every draw is positive: TRUE 
+
+Done. Please send output/step2_log.txt and the three PNG files in output/.

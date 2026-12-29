@@ -1,0 +1,41 @@
+== 1. Exact mean and variance of the annual total under the model ==
+Claims per year: mean 7,379  standard deviation of the count: 379 
+Mean claim: 2,219  standard deviation of a claim: 26,052 
+Expected annual total: 16,371,043  standard deviation: 2,390,500  CV: 0.146 
+Premium implied by the expected loss ratio of 70 %: 23,387,204 
+
+== 2. Simulating 100,000 years of a portfolio of 100,000 policy-years ==
+  batch 10 of 50 
+  batch 20 of 50 
+  batch 30 of 50 
+  batch 40 of 50 
+  batch 50 of 50 
+Large claims kept (above 50,000 ): 2,458,644 
+
+== 3. Gross annual loss: risk measures ==
+                  measure   amount multiple_of_mean share_of_premium
+                     Mean 16370384            1.000            0.700
+       Standard deviation  2389787            0.146            0.102
+        Value at risk 50% 15908720            0.972            0.680
+        Value at risk 90% 19323127            1.180            0.826
+        Value at risk 95% 20959481            1.280            0.896
+        Value at risk 99% 24709444            1.509            1.057
+      Value at risk 99.5% 26091945            1.594            1.116
+      Value at risk 99.9% 29207870            1.784            1.249
+   Tail value at risk 99% 26636635            1.627            1.139
+ Tail value at risk 99.5% 27978483            1.709            1.196
+
+Share of the expected total that comes from claims above the threshold: 0.284 
+Average claims per year: 7,378  average large claims per year: 24.6 
+Years in which the loss exceeds the premium: 1.9 %
+
+== 4. Checks against the exact values ==
+Simulated mean 16,370,384 against exact 16,371,043 : ratio 1  within 1%: TRUE 
+Simulated variance against exact: ratio 0.999  within 25% (heavy tail, so noisy): TRUE 
+Average claims per year against exact: ratio 0.9998  within 0.5%: TRUE 
+Share of claims above the threshold: 0.00333  model: 0.00333  close: TRUE 
+99.5% value at risk in the two halves of the simulation: 26,121,242 and 25,971,353  differ by 0.6 % (within 10%: TRUE )
+Every simulated year has a positive total: TRUE 
+Largest single claim simulated: 9,999,207  within the cap: TRUE 
+
+Done. Please send output/step3_log.txt and the two PNG files in output/.

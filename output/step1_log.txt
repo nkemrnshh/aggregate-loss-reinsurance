@@ -1,0 +1,54 @@
+== 1. Download ==
+Files listed in the repository: .gitattributes, README.md, freMTPL2freq.csv, freMTPL2sev.csv 
+Downloading freMTPL2freq.csv and freMTPL2sev.csv ...
+Saved to data/freMTPL2freq.csv and data/freMTPL2sev.csv 
+
+== 2. Read and check ==
+Frequency file: 678,013 policies (the motor pricing project had 678,013). Columns: IDpol, ClaimNb, Exposure, VehPower, VehAge, DrivAge, BonusMalus, VehBrand, VehGas, Area, Density, Region 
+Severity file: 26,639 claims (the motor pricing project had 26,639). Columns: IDpol, ClaimAmount 
+Duplicate policy IDs in the frequency file: 0 
+Missing values in IDpol, ClaimNb, Exposure: 0 0 0 
+Missing values in the claim file (IDpol, ClaimAmount): 0 0 
+Claim amounts of zero or below: 0 
+Exposure range: 0.0027 to 2.01 
+
+== 3. Cleaning ==
+Rule 1. Claims with no matching policy removed: 195 (26,639 to 26,444 in the motor pricing project)
+        Claims kept: 26,444 
+Rule 2. Claim count set to the number of claim rows. Policies changed: 9,117 (9,117 before). Total claims in the policy file: 36,102 to 26,444 (36,102 to 26,444 before)
+Rule 3. Exposure capped at 1. Policies capped: 1,224 (1,224 before). Policy-years: 358,499 to 358,360 (358,499 to 358,360 before)
+Claim frequency per policy-year: 0.1007 to 0.0738 (0.1007 to 0.0738 before)
+
+== 4. Claim counts per policy (after cleaning) ==
+    claims policies  share
+         0   653069 0.9632
+         1    23571 0.0348
+         2     1298 0.0019
+ 3 or more       75 0.0001
+
+== 5. Claim sizes (amounts are in the data's currency units, which the source does not state) ==
+                                    item        value
+                                  Claims    26444.000
+                              Mean claim     2265.513
+                            Median claim     1172.000
+                         90th percentile     2767.604
+                         99th percentile    16451.224
+                       99.9th percentile   152223.241
+                           Largest claim  4075400.560
+                     Claims above 50,000       88.000
+                    Claims above 100,000       41.000
+ Share of cost from claims above 100,000        0.245
+                        Total claim cost 59909216.500
+              Claim cost per policy-year      167.176
+
+The motor pricing project found 41 claims above 100,000 (17.7% of cost), a largest claim of 4.08 million and an
+actual claim cost of 167.2 per policy-year. Large claims drive the cost, which is why this project models them separately.
+
+== 6. Checks ==
+No claim without a policy remains: TRUE 
+Claim counts equal the claim rows: TRUE 
+Exposure is between 0 and 1: TRUE 
+Claim amounts are all positive: TRUE 
+Policies with claims all have a claim row: TRUE 
+
+Done. Please send output/step1_log.txt and output/01_severity_tail.png.

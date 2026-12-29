@@ -1,0 +1,78 @@
+== 1. Running 13 scenarios ( 100,000 simulated years each) ==
+   Base case 
+   Tail shape 0.5 
+   Tail shape 0.9 
+   Tail shape 1.0 
+   Largest claim 5m 
+   Largest claim 20m 
+   Claim-rate uncertainty 0% 
+   Claim-rate uncertainty 10% 
+   Portfolio 50,000 
+   Portfolio 200,000 
+   Reinsurer risk load 0.5 
+   Reinsurer risk load 1.0 
+   Combined adverse 
+
+== 2. Gross risk and the cheapest design that meets the target (net 99.5% cost at most 100 % of the base-assumption premium) ==
+ scenario                   shape gross_var_pct cheapest_design_meeting_target its_cost_pct its_var_pct
+ Base case                  0.717 111.3         Excess of loss 3m              0.94         98.8       
+ Tail shape 0.5             0.500  96.2         No reinsurance                 0.00         96.2       
+ Tail shape 0.9             0.900 123.8         Excess of loss 1.5m            2.10         99.3       
+ Tail shape 1.0             1.000 130.5         Excess of loss 1m              2.83         99.0       
+ Largest claim 5m           0.717  98.1         No reinsurance                 0.00         98.1       
+ Largest claim 20m          0.717 135.0         Excess of loss 2m              2.06         96.9       
+ Claim-rate uncertainty 0%  0.717 110.1         Excess of loss 3m              0.93         97.1       
+ Claim-rate uncertainty 10% 0.717 114.1         Excess of loss 1.5m            1.46         98.6       
+ Portfolio 50,000           0.717 137.8         Excess of loss 1m              2.35         98.5       
+ Portfolio 200,000          0.717  96.6         No reinsurance                 0.00         96.6       
+ Reinsurer risk load 0.5    0.717 111.3         Excess of loss 3m              1.83         99.7       
+ Reinsurer risk load 1.0    0.717 111.3         Excess of loss 2m              4.79         98.6       
+ Combined adverse           0.900 156.0         none in the grid                 NA           NA       
+
+== 3. How three reference designs hold up (net 99.5% cost, % of premium) ==
+ scenario                   xl_3m_var_pct xl_500k_var_pct qs_50_var_pct xl500_cost_pct
+ Base case                   98.8          87.0            93.7         2.09          
+ Tail shape 0.5              89.3          82.6            84.2         1.15          
+ Tail shape 0.9             107.2          91.7           102.0         2.91          
+ Tail shape 1.0             111.9          94.4           106.6         3.36          
+ Largest claim 5m            95.7          85.3            86.3         1.45          
+ Largest claim 20m          101.0          88.6           106.3         2.82          
+ Claim-rate uncertainty 0%   97.1          84.2            93.0         2.08          
+ Claim-rate uncertainty 10% 103.2          94.1            95.3         2.09          
+ Portfolio 50,000           113.1          92.6           107.4         2.84          
+ Portfolio 200,000           89.9          83.5            86.0         1.54          
+ Reinsurer risk load 0.5     99.7          88.9            95.0         3.94          
+ Reinsurer risk load 1.0    101.5          92.6            97.5         7.64          
+ Combined adverse           118.6         105.9           122.2         8.01          
+
+== 4. Protection bought per unit of cost (reduction in the 99.5% cost divided by expected cost) ==
+ scenario                   xl500_reduction_per_cost qs50_reduction_per_cost
+ Base case                  11.6                     5.8                    
+ Tail shape 0.5             11.9                     4.7                    
+ Tail shape 0.9             11.0                     6.3                    
+ Tail shape 1.0             10.8                     6.5                    
+ Largest claim 5m            8.9                     4.3                    
+ Largest claim 20m          16.5                     8.6                    
+ Claim-rate uncertainty 0%  12.4                     5.8                    
+ Claim-rate uncertainty 10%  9.6                     5.8                    
+ Portfolio 50,000           15.9                     8.7                    
+ Portfolio 200,000           8.5                     3.9                    
+ Reinsurer risk load 0.5     5.7                     3.8                    
+ Reinsurer risk load 1.0     2.4                     2.0                    
+ Combined adverse            6.3                     5.2                    
+
+What changes the answer: the tail shape and the cap change how big the largest claims can be, so they move the gross risk
+and the choice. The reinsurer's price changes the cost but not the protection. Portfolio size and claim-rate uncertainty
+change how much of the risk is spread rather than extreme.
+
+== 5. Checks ==
+Base case with the faster simulation: mean claims against the exact mean, ratio 0.9999  within 1%: TRUE 
+Base case gross 99.5% value at risk: 111.3 % against 111.6 % from step 3. Within 3 points: TRUE 
+Excess of loss 500k, net 99.5% cost: 87% here against 87% in step 4. Within 3 points: TRUE
+Gross 99.5% risk rises with the tail shape (0.5, base, 0.9, 1.0): TRUE 
+A larger claim-rate uncertainty raises the gross risk (0%, base, 10%): TRUE 
+A larger portfolio has a lower relative 99.5% risk (50,000 against 200,000): TRUE 
+A higher reinsurer risk load raises the cost of the same design (0.25, 0.5, 1.0): TRUE 
+Mean claims agree with the exact mean in every scenario (within 1.5%): TRUE 
+
+Done. Please send output/step6_log.txt and the two PNG files in output/.

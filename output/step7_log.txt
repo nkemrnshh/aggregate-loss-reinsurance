@@ -1,0 +1,40 @@
+== 1. Setup ==
+Scenarios: 13 ( 11 single-assumption scenarios plus the base case and the combined adverse case )
+Designs: 17  Risk target: net 99.5% cost at most 100 % of the base-assumption premium
+
+== 2. Each design across the 11 single-assumption scenarios ==
+ design              base_cost_pct base_var_pct met      worst_var_pct worst_cost_pct combined_var_pct
+ No reinsurance      0.00          111.3        3 of 11  137.8         0.00           156.0           
+ Excess of loss 5m   0.50          104.6        3 of 11  121.9         1.94           126.1           
+ Quota share 10%     0.61          107.8        3 of 11  131.7         1.37           149.2           
+ Excess of loss 4m   0.69          102.1        3 of 11  117.9         2.69           122.7           
+ Excess of loss 3m   0.94           98.8        5 of 11  113.1         3.62           118.6           
+ Quota share 20%     1.21          104.2        3 of 11  125.6         2.75           142.5           
+ Excess of loss 2m   1.25           95.1        7 of 11  106.5         4.79           114.1           
+ Excess of loss 1.5m 1.46           93.0        9 of 11  102.8         5.53           111.5           
+ Excess of loss 1m   1.71           90.4        11 of 11  99.0         6.42           109.1           
+ Quota share 30%     1.82          100.7        4 of 11  119.5         4.12           135.7           
+ Excess of loss 750k 1.88           88.8        11 of 11  96.7         6.97           107.6           
+ Excess of loss 500k 2.09           87.0        11 of 11  94.4         7.64           105.9           
+ Excess of loss 250k 2.40           84.7        11 of 11  92.2         8.55           103.8           
+ Quota share 40%     2.42           97.2        6 of 11  113.5         5.49           129.0           
+ Excess of loss 100k 2.77           82.6        11 of 11  90.3         9.43           102.0           
+ Quota share 50%     3.03           93.7        7 of 11  107.4         6.87           122.2           
+ Quota share 60%     3.63           90.1        8 of 11  101.8         8.24           115.5           
+
+== 3. The choice ==
+Cheapest design that meets the target in every single-assumption scenario: Excess of loss 1m 
+Step 5 choice (best on the base assumptions): Excess of loss 3m | base cost 0.94% of premium | meets the target in 5 of 11 scenarios | worst net 99.5% cost 113.1% | worst cost 3.62% | combined adverse case 118.6%
+Robust choice: Excess of loss 1m | base cost 1.71% of premium | meets the target in 11 of 11 scenarios | worst net 99.5% cost 99% | worst cost 6.42% | combined adverse case 109.1%
+Extra cost of the robust choice on the base assumptions: 0.78 % of premium ( 83 % more than the step 5 choice)
+In the combined adverse case no design in this grid meets the target; the lowest net 99.5% cost is 102 % of premium ( Excess of loss 100k ).
+A design that survives the single changes still does not make the combined adverse case safe, so that case needs capital or
+a different structure (for example more cover below the retention), not just a lower retention.
+
+== 4. Checks ==
+Every design appears in every scenario: TRUE 
+Excess of loss 3m in the base case agrees with step 6: TRUE 
+The robust choice meets the target in at least as many scenarios as the step 5 choice: TRUE 
+No cheaper design meets the target in every scenario: TRUE 
+
+Done. Please send output/step7_log.txt and output/07_robustness.png.
